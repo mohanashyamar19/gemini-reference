@@ -1,0 +1,122 @@
+[
+    {
+        "id": "toxic_language",
+        "name": "Toxic Language",
+        "hubUri": "hub://guardrails/toxic_language",
+        "description": "Detects toxic or harmful language in the output."
+    },
+    {
+        "id": "profanity_free",
+        "name": "Profanity Free",
+        "hubUri": "hub://guardrails/profanity_free",
+        "description": "Ensures the output does not contain profanity."
+    },
+    {
+        "id": "regex_match",
+        "name": "Regex Match",
+        "hubUri": "hub://guardrails/regex_match",
+        "description": "Ensures the output matches a specified regex pattern."
+    },
+    {
+        "id": "valid_length",
+        "name": "Valid Length",
+        "hubUri": "hub://guardrails/valid_length",
+        "description": "Validates that the output length is within a specified range."
+    },
+    {
+        "id": "valid_json",
+        "name": "Valid JSON",
+        "hubUri": "hub://guardrails/valid_json",
+        "description": "Ensures the output is valid JSON."
+    },
+    {
+        "id": "valid_url",
+        "name": "Valid URL",
+        "hubUri": "hub://guardrails/valid_url",
+        "description": "Ensures the output contains a valid URL."
+    },
+    {
+        "id": "detect_pii",
+        "name": "Detect PII",
+        "hubUri": "hub://guardrails/detect_pii",
+        "description": "Detects Personally Identifiable Information (PII) in the output."
+    },
+    {
+        "id": "gibberish_text",
+        "name": "Gibberish Text",
+        "hubUri": "hub://guardrails/gibberish_text",
+        "description": "Detects if the output is gibberish or nonsensical."
+    },
+    {
+        "id": "competitor_check",
+        "name": "Competitor Check",
+        "hubUri": "hub://guardrails/competitor_check",
+        "description": "Ensures the output does not mention competitors."
+    },
+    {
+        "id": "saliency_check",
+        "name": "Saliency Check",
+        "hubUri": "hub://guardrails/saliency_check",
+        "description": "Checks if the summary covers the salient points of the document."
+    },
+    {
+        "id": "qa_relevance_llm_eval",
+        "name": "QA Relevance (LLM)",
+        "hubUri": "hub://guardrails/qa_relevance_llm_eval",
+        "description": "Evaluates if the answer is relevant to the question using an LLM."
+    },
+    {
+        "id": "provenance_llm_eval",
+        "name": "Provenance (LLM)",
+        "hubUri": "hub://guardrails/provenance_llm_eval",
+        "description": "Evaluates if the answer is supported by the context using an LLM."
+    },
+    {
+        "id": "nsfw_text",
+        "name": "NSFW Text",
+        "hubUri": "hub://guardrails/nsfw_text",
+        "description": "Detects NSFW content in the text."
+    },
+    {
+        "id": "bias_check",
+        "name": "Bias Check",
+        "hubUri": "hub://guardrails/bias_check",
+        "description": "Detects bias in the generated text."
+    },
+    {
+        "id": "valid_sql",
+        "name": "Valid SQL",
+        "hubUri": "hub://guardrails/valid_sql",
+        "description": "Ensures the output is syntactically valid SQL."
+    },
+    {
+        "id": "valid_python",
+        "name": "Valid Python",
+        "hubUri": "hub://guardrails/valid_python",
+        "description": "Ensures the output is syntactically valid Python code."
+    },
+    {
+        "id": "json_schema",
+        "name": "JSON Schema",
+        "hubUri": "hub://guardrails/json_schema",
+        "description": "Validates JSON output against a provided schema."
+    },
+    {
+        "id": "correct_language",
+        "name": "Correct Language",
+        "hubUri": "hub://guardrails/correct_language",
+        "description": "Ensures the output is in the specified language (e.g. English)."
+    },
+    {
+        "id": "unsupported_code_libraries",
+        "name": "Unsupported Libraries",
+        "hubUri": "hub://guardrails/unsupported_code_libraries",
+        "description": "Checks for usage of unsupported or deprecated code libraries."
+    },
+    {
+        "id": "secrets_detection",
+        "name": "Secrets Detection",
+        "hubUri": "hub://guardrails/secrets_detection",
+        "description": "Detects API keys, tokens, and passwords in the output."
+    }
+]

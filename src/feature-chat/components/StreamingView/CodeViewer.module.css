@@ -1,0 +1,113 @@
+.window {
+    margin-top: var(--space-lg);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-elevated);
+    backdrop-filter: var(--blur-sm);
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header {
+    background: linear-gradient(180deg, #2D2D30 0%, #252526 100%);
+    padding: var(--space-sm) var(--space-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #1E1E1E;
+}
+
+.trafficLights {
+    display: flex;
+    gap: 6px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-circle);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+}
+
+.dot.red {
+    background: linear-gradient(135deg, #FF6057, #FF3B30);
+}
+
+.dot.yellow {
+    background: linear-gradient(135deg, #FFBD44, #FFC107);
+}
+
+.dot.green {
+    background: linear-gradient(135deg, #28C840, #4CAF50);
+}
+
+.dot:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 12px currentColor;
+}
+
+.filename {
+    font-size: var(--text-xs);
+    color: #888;
+    font-family: var(--font-mono);
+}
+
+.body {
+    background: #1E1E1E;
+    padding: var(--space-lg);
+    max-height: 400px;
+    overflow-y: auto;
+    font-family: var(--font-mono);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    color: #D4D4D4;
+}
+
+.body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.body::-webkit-scrollbar-track {
+    background: #252526;
+}
+
+.body::-webkit-scrollbar-thumb {
+    background: #3E3E42;
+    border-radius: 4px;
+}
+
+.body::-webkit-scrollbar-thumb:hover {
+    background: #4E4E52;
+}
+
+.code {
+    margin: 0;
+}
+
+.cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: linear-gradient(180deg, #569CD6, #4EC9B0);
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}

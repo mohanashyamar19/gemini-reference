@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://localhost:3000 https://appsforoffice.microsoft.com https://*.microsoft.com data: 'unsafe-inline' 'unsafe-eval'; connect-src 'self' https://localhost:3000 wss://localhost:3000 https://*.microsoft.com; script-src 'self' https://localhost:3000 https://appsforoffice.microsoft.com https://*.microsoft.com 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data: https://localhost:3000;">
+    <title>Excel AI Agent</title>
+    <script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+
+</head>
+
+<body>
+    <div id="container">
+        <div id="sideload-msg" style="padding: 20px;">
+            <p>Please sideload this add-in to Excel.</p>
+        </div>
+        <div id="app-body" style="display: none; height: 100vh;"></div>
+    </div>
+</body>
+
+</html>

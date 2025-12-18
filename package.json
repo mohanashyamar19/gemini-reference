@@ -1,0 +1,53 @@
+{
+  "name": "excel-ai-agent",
+  "version": "1.0.0",
+  "description": "Agentic Excel Add-in with LangChain",
+  "main": "src/taskpane/index.js",
+  "scripts": {
+    "start": "webpack serve --mode development --config webpack.config.js",
+    "build": "webpack --mode production --config webpack.config.js",
+    "users:start": "npm run start",
+    "dev:all": "start-all.bat",
+    "dev:backend": "cd server && npm run dev",
+    "dev:guardrails": "cd server\\guardrails && call venv\\Scripts\\activate && guardrails start --config=./config.py --port=8000"
+  },
+  "dependencies": {
+    "@fluentui/react": "^8.0.0",
+    "@fluentui/react-components": "^9.0.0",
+    "@langchain/core": "^1.1.5",
+    "@langchain/google-genai": "^2.1.0",
+    "@langchain/langgraph": "^1.0.4",
+    "@microsoft/office-js": "^1.1.0",
+    "@modelcontextprotocol/sdk": "^1.24.3",
+    "@radix-ui/react-slot": "^1.2.4",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "langchain": "^0.3.36",
+    "lucide-react": "^0.561.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-syntax-highlighter": "^16.1.0",
+    "scheduler": "^0.27.0",
+    "tailwind-merge": "^3.4.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.0.0",
+    "@babel/preset-env": "^7.0.0",
+    "@babel/preset-react": "^7.0.0",
+    "@tailwindcss/postcss": "^4.1.18",
+    "autoprefixer": "^10.4.22",
+    "babel-loader": "^9.0.0",
+    "copy-webpack-plugin": "^11.0.0",
+    "css-loader": "^7.1.2",
+    "html-webpack-plugin": "^5.0.0",
+    "postcss": "^8.5.6",
+    "postcss-loader": "^8.2.0",
+    "process": "^0.11.10",
+    "style-loader": "^4.0.0",
+    "tailwindcss": "^4.1.18",
+    "webpack": "^5.103.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^4.15.2"
+  }
+}

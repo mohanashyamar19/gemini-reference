@@ -1,0 +1,203 @@
+/* Message Component Styles */
+
+/* ========== Message Wrapper ========== */
+
+.messageWrapper {
+    margin-bottom: var(--chat-space-4);
+    animation: messageSlideIn 0.3s var(--chat-transition-base);
+}
+
+/* ========== Message Container ========== */
+
+.message {
+    display: flex;
+    gap: var(--chat-space-3);
+    align-items: flex-start;
+    max-width: 100%;
+    padding: var(--chat-space-2) var(--chat-space-4);
+}
+
+/* ========== User Message ========== */
+
+.userMessage {
+    flex-direction: row-reverse;
+    background: var(--chat-bg-user);
+    border-radius: var(--chat-radius-lg) var(--chat-radius-lg) 0 var(--chat-radius-lg);
+    margin-left: auto;
+    max-width: 85%;
+}
+
+.userMessage .messageContent {
+    text-align: right;
+}
+
+/* ========== Assistant Message ========== */
+
+.assistantMessage {
+    flex-direction: row;
+    background: var(--chat-bg-assistant);
+    border: 1px solid var(--chat-border-subtle);
+    border-radius: var(--chat-radius-lg) var(--chat-radius-lg) var(--chat-radius-lg) 0;
+    max-width: 100%;
+    transition: box-shadow var(--chat-transition-fast);
+}
+
+.assistantMessage:hover {
+    box-shadow: var(--chat-shadow-sm);
+}
+
+/* ========== Message Content ========== */
+
+.messageContent {
+    flex: 1;
+    min-width: 0;
+    /* Allow text wrapping */
+}
+
+.messageText {
+    margin: 0;
+    color: var(--chat-text-primary);
+    font-size: var(--chat-text-base);
+    line-height: var(--chat-line-height-relaxed);
+    font-family: var(--chat-font-sans);
+    word-wrap: break-word;
+}
+
+/* ========== Avatar ========== */
+
+.messageAvatar {
+    flex-shrink: 0;
+}
+
+.avatarUser,
+.avatarAssistant {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--chat-radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform var(--chat-transition-fast);
+}
+
+.avatarUser {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.avatarAssistant {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+.message:hover .avatarUser,
+.message:hover .avatarAssistant {
+    transform: scale(1.1);
+}
+
+/* ========== Timestamp ========== */
+
+.timestamp {
+    font-size: var(--chat-text-xs);
+    color: var(--chat-text-tertiary);
+    margin-top: var(--chat-space-1);
+    text-align: right;
+    padding: 0 var(--chat-space-4);
+    opacity: 0;
+    transition: opacity var(--chat-transition-fast);
+}
+
+.messageWrapper:hover .timestamp {
+    opacity: 1;
+}
+
+.timestampLeft {
+    text-align: left;
+}
+
+/* ========== Streaming Cursor ========== */
+
+.cursor {
+    display: inline-block;
+    color: var(--chat-accent-primary);
+    animation: blink 1s infinite;
+    margin-left: 2px;
+}
+
+@keyframes blink {
+
+    0%,
+    50% {
+        opacity: 1;
+    }
+
+    51%,
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ========== System Message ========== */
+
+.systemMessage {
+    display: flex;
+    justify-content: center;
+    margin: var(--chat-space-4) 0;
+}
+
+.systemBadge {
+    display: inline-block;
+    padding: var(--chat-space-2) var(--chat-space-4);
+    border-radius: var(--chat-radius-full);
+    font-size: var(--chat-text-sm);
+    font-weight: var(--chat-font-weight-medium);
+    background: var(--chat-bg-tertiary);
+    color: var(--chat-text-secondary);
+    border: 1px solid var(--chat-border-subtle);
+}
+
+.system-info {
+    background: #e3f2fd;
+    border-color: #90caf9;
+    color: #1976d2;
+}
+
+.system-success {
+    background: #e8f5e9;
+    border-color: #81c784;
+    color: #388e3c;
+}
+
+.system-warning {
+    background: #fff3e0;
+    border-color: #ffb74d;
+    color: #f57c00;
+}
+
+.system-error {
+    background: #ffebee;
+    border-color: #e57373;
+    color: #d32f2f;
+}
+
+/* ========== Message Groups ========== */
+
+.messageGroup {
+    margin-bottom: var(--chat-space-6);
+}
+
+.messageGroup .messageWrapper:not(:last-child) {
+    margin-bottom: var(--chat-space-2);
+}
+
+/* ========== Responsive ========== */
+
+@media (max-width: 768px) {
+    .userMessage {
+        max-width: 90%;
+    }
+
+    .message {
+        padding: var(--chat-space-2) var(--chat-space-3);
+    }
+}

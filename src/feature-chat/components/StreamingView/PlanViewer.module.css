@@ -1,0 +1,141 @@
+/* PlanViewer Component Styles (Premium UI) */
+
+.card {
+    background: var(--chat-bg-primary);
+    border-radius: var(--chat-radius-lg);
+    box-shadow: var(--chat-shadow-md);
+    border-left: 4px solid var(--chat-accent-purple);
+    overflow: hidden;
+    margin: var(--chat-space-4) 0;
+    font-family: var(--chat-font-sans);
+    animation: slideIn 0.3s ease-out;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--chat-space-4);
+    background: linear-gradient(to right, #f3e8ff, transparent);
+    /* Light purple gradient */
+    border-bottom: 1px solid var(--chat-border-subtle);
+}
+
+.headerTitle {
+    color: var(--chat-accent-purple);
+    font-weight: var(--chat-font-weight-bold);
+    font-size: var(--chat-text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: var(--chat-space-2);
+}
+
+.content {
+    padding: var(--chat-space-4);
+}
+
+.stepList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: plan-step;
+}
+
+.step {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--chat-space-3);
+    margin-bottom: var(--chat-space-4);
+    position: relative;
+    font-size: var(--chat-text-base);
+    color: var(--chat-text-primary);
+    line-height: var(--chat-line-height-normal);
+}
+
+.step:last-child {
+    margin-bottom: 0;
+}
+
+.stepNumber {
+    counter-increment: plan-step;
+    color: var(--chat-accent-purple);
+    font-weight: var(--chat-font-weight-bold);
+    min-width: 1.5rem;
+    text-align: right;
+    font-feature-settings: "tnum";
+}
+
+.stepText {
+    flex: 1;
+}
+
+/* Edit Mode Styles */
+.editInput {
+    flex: 1;
+    font-family: inherit;
+    font-size: var(--chat-text-base);
+    padding: var(--chat-space-2);
+    border: 1px solid var(--chat-border-default);
+    border-radius: var(--chat-radius-sm);
+    outline: none;
+    transition: border-color var(--chat-transition-fast);
+}
+
+.editInput:focus {
+    border-color: var(--chat-accent-purple);
+}
+
+.actions {
+    padding: var(--chat-space-3) var(--chat-space-4);
+    background: var(--chat-bg-secondary);
+    border-top: 1px solid var(--chat-border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--chat-space-2);
+    font-size: var(--chat-text-sm);
+}
+
+.statusMessage {
+    display: flex;
+    align-items: center;
+    gap: var(--chat-space-2);
+    font-weight: 500;
+    color: var(--chat-text-primary);
+    flex: 1;
+}
+
+.buttonGroup {
+    display: flex;
+    gap: var(--chat-space-2);
+    margin-left: auto;
+}
+
+.loader {
+    animation: spin 2s linear infinite;
+    color: var(--chat-text-tertiary);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

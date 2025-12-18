@@ -1,0 +1,181 @@
+/* CodeBlock Component Styles */
+
+/* ========== Code Block Container ========== */
+
+.codeBlock {
+    border-radius: var(--chat-radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--chat-border-subtle);
+    background: var(--chat-bg-code);
+    margin: var(--chat-space-4) 0;
+    box-shadow: var(--chat-shadow-sm);
+    transition: box-shadow var(--chat-transition-fast);
+}
+
+.codeBlock:hover {
+    box-shadow: var(--chat-shadow-md);
+}
+
+/* ========== Code Header ========== */
+
+.codeHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--chat-space-2) var(--chat-space-4);
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.languageBadge {
+    display: flex;
+    align-items: center;
+    gap: var(--chat-space-2);
+    font-size: var(--chat-text-xs);
+    font-weight: var(--chat-font-weight-medium);
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.headerActions {
+    display: flex;
+    gap: var(--chat-space-2);
+}
+
+/* ========== Icon Buttons ========== */
+
+.iconButton {
+    display: flex;
+    align-items: center;
+    gap: var(--chat-space-2);
+    padding: var(--chat-space-2) var(--chat-space-3);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--chat-radius-sm);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: var(--chat-text-xs);
+    font-weight: var(--chat-font-weight-medium);
+    cursor: pointer;
+    transition: all var(--chat-transition-fast);
+}
+
+.iconButton:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+.iconButton:active {
+    transform: translateY(0);
+}
+
+.iconButton span {
+    font-family: var(--chat-font-sans);
+}
+
+/* ========== Code Content ========== */
+
+.codeContent {
+    overflow-y: auto;
+    overflow-x: auto;
+}
+
+.codeContent::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.codeContent::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.codeContent::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+}
+
+.codeContent::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+/* ========== Code Footer ========== */
+
+.codeFooter {
+    display: flex;
+    gap: var(--chat-space-2);
+    padding: var(--chat-space-3) var(--chat-space-4);
+    background: rgba(255, 255, 255, 0.05);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.actionButton {
+    display: flex;
+    align-items: center;
+    gap: var(--chat-space-2);
+    padding: var(--chat-space-2) var(--chat-space-4);
+    border-radius: var(--chat-radius-md);
+    font-size: var(--chat-text-sm);
+    font-weight: var(--chat-font-weight-medium);
+    font-family: var(--chat-font-sans);
+    cursor: pointer;
+    transition: all var(--chat-transition-base);
+    border: none;
+}
+
+.executeButton {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    flex: 1;
+}
+
+.executeButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.insertButton {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.insertButton:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.actionButton:active {
+    transform: translateY(0);
+}
+
+/* ========== Inline Code ========== */
+
+.inlineCode {
+    padding: var(--chat-space-1) var(--chat-space-2);
+    background: var(--chat-bg-tertiary);
+    border: 1px solid var(--chat-border-subtle);
+    border-radius: var(--chat-radius-sm);
+    font-family: var(--chat-font-mono);
+    font-size: 0.9em;
+    color: var(--chat-accent-primary);
+}
+
+/* ========== Responsive ========== */
+
+@media (max-width: 768px) {
+    .codeHeader {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--chat-space-2);
+    }
+
+    .codeFooter {
+        flex-direction: column;
+    }
+
+    .actionButton {
+        width: 100%;
+        justify-content: center;
+    }
+}

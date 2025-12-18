@@ -1,0 +1,173 @@
+/**
+ * Glassmorphism Utility Classes
+ * Reusable glass effects for modern UI
+ */
+
+/* ==================== BASE GLASS CARD ==================== */
+.glass-card {
+    background: var(--glass-bg-primary);
+    backdrop-filter: var(--blur-md);
+    -webkit-backdrop-filter: var(--blur-md);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-glass);
+    border-radius: var(--radius-xl);
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--gradient-glass);
+    opacity: 0;
+    transition: opacity var(--transition-smooth);
+    pointer-events: none;
+}
+
+.glass-card:hover::before {
+    opacity: 1;
+}
+
+/* ==================== GLASS VARIANTS ==================== */
+.glass-subtle {
+    background: var(--glass-bg-secondary);
+    backdrop-filter: var(--blur-sm);
+    -webkit-backdrop-filter: var(--blur-sm);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-subtle);
+}
+
+.glass-strong {
+    background: var(--glass-bg-primary);
+    backdrop-filter: var(--blur-lg);
+    -webkit-backdrop-filter: var(--blur-lg);
+    border: 1px solid var(--glass-border-strong);
+    box-shadow: var(--shadow-elevated);
+}
+
+/* ==================== SHIMMER EFFECT ==================== */
+.glass-shimmer {
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-shimmer::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg,
+            transparent 30%,
+            rgba(255, 255, 255, 0.1) 50%,
+            transparent 70%);
+    animation: shimmer 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    }
+
+    100% {
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+    }
+}
+
+/* ==================== FROSTED GLASS ==================== */
+.glass-frosted {
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.15) 0%,
+            rgba(255, 255, 255, 0.05) 100%);
+    backdrop-filter: var(--blur-xl);
+    -webkit-backdrop-filter: var(--blur-xl);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow:
+        0 8px 32px 0 rgba(31, 38, 135, 0.2),
+        inset 0 1px 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* ==================== COLORED GLASS ==================== */
+.glass-purple {
+    background: linear-gradient(135deg,
+            rgba(155, 89, 182, 0.2) 0%,
+            rgba(155, 89, 182, 0.05) 100%);
+    border-color: rgba(155, 89, 182, 0.3);
+}
+
+.glass-teal {
+    background: linear-gradient(135deg,
+            rgba(22, 160, 133, 0.2) 0%,
+            rgba(22, 160, 133, 0.05) 100%);
+    border-color: rgba(22, 160, 133, 0.3);
+}
+
+.glass-orange {
+    background: linear-gradient(135deg,
+            rgba(230, 126, 34, 0.2) 0%,
+            rgba(230, 126, 34, 0.05) 100%);
+    border-color: rgba(230, 126, 34, 0.3);
+}
+
+/* ==================== BORDERED GLASS ==================== */
+.glass-bordered {
+    position: relative;
+}
+
+.glass-bordered::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), transparent);
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+/* ==================== GLOW EFFECT ==================== */
+.glass-glow {
+    box-shadow:
+        0 0 20px rgba(102, 126, 234, 0.3),
+        0 8px 32px 0 rgba(31, 38, 135, 0.15),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+}
+
+.glass-glow:hover {
+    box-shadow:
+        0 0 40px rgba(102, 126, 234, 0.5),
+        0 12px 48px 0 rgba(31, 38, 135, 0.2),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
+}
+
+/* ==================== INNER SHADOW (Depth) ==================== */
+.glass-inset {
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.1),
+        0 4px 8px rgba(31, 38, 135, 0.1);
+}
+
+/* ==================== HOVER STATES ==================== */
+.glass-interactive {
+    transition: all var(--transition-smooth);
+    cursor: pointer;
+}
+
+.glass-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glass-hover);
+    border-color: var(--glass-border-strong);
+}
+
+.glass-interactive:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-glass);
+}

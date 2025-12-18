@@ -1,0 +1,101 @@
+.container {
+    margin-top: var(--space-xl);
+    animation: scaleIn 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.card {
+    background: var(--glass-bg-primary);
+    backdrop-filter: var(--blur-md);
+    -webkit-backdrop-filter: var(--blur-md);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-glass);
+    border-radius: var(--radius-xl);
+    padding: var(--space-lg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg,
+            rgba(240, 249, 255, 0.9),
+            rgba(224, 242, 254, 0.9));
+    border: 1px solid rgba(186, 230, 253, 0.5);
+}
+
+.info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-circle);
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: var(--shadow-glass);
+}
+
+.text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.title {
+    font-size: var(--text-md);
+    font-weight: var(--weight-bold);
+    color: #0F172A;
+}
+
+.subtitle {
+    font-size: var(--text-sm);
+    color: #64748B;
+}
+
+.button {
+    min-width: 140px;
+    height: 40px;
+    font-size: var(--text-md);
+    font-weight: var(--weight-semibold);
+    background: linear-gradient(135deg, #0078D4, #106EBE);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    box-shadow: 0 4px 12px rgba(0, 120, 212, 0.3);
+}
+
+.button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #106EBE, #005A9E);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 120, 212, 0.4);
+}
+
+.button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

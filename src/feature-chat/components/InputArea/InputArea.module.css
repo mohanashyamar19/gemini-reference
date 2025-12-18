@@ -1,0 +1,209 @@
+/* Premium Input Area Styles */
+
+/* ========== Input Container ========== */
+
+.inputContainer {
+    padding: var(--chat-space-4) var(--chat-space-6);
+    background: var(--chat-bg-secondary);
+    border-top: 1px solid var(--chat-border-subtle);
+}
+
+/* ========== Input Wrapper ========== */
+
+.inputWrapper {
+    display: flex;
+    gap: var(--chat-space-3);
+    align-items: flex-end;
+    padding: var(--chat-space-3);
+    background: white;
+    border: 2px solid var(--chat-border-subtle);
+    border-radius: var(--chat-radius-xl);
+    transition: all var(--chat-transition-base);
+    box-shadow: var(--chat-shadow-sm);
+}
+
+.inputWrapper.focused {
+    border-color: var(--chat-accent-primary);
+    box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.1);
+}
+
+.inputWrapper.streaming {
+    border-color: var(--chat-accent-purple);
+    background: linear-gradient(to right, #fff, #f9f5ff);
+}
+
+/* ========== Textarea ========== */
+
+.textareaWrapper {
+    flex: 1;
+    min-width: 0;
+}
+
+.textarea {
+    width: 100%;
+    min-height: 24px;
+    max-height: 120px;
+    padding: 0;
+    border: none;
+    outline: none;
+    resize: none;
+    font-family: var(--chat-font-sans);
+    font-size: var(--chat-text-base);
+    line-height: var(--chat-line-height-normal);
+    color: var(--chat-text-primary);
+    background: transparent;
+    overflow-y: auto;
+}
+
+.textarea::placeholder {
+    color: var(--chat-text-tertiary);
+}
+
+.textarea:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Custom scrollbar for textarea */
+.textarea::-webkit-scrollbar {
+    width: 4px;
+}
+
+.textarea::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.textarea::-webkit-scrollbar-thumb {
+    background: var(--chat-border-default);
+    border-radius: 2px;
+}
+
+/* ========== Actions ========== */
+
+.actions {
+    display: flex;
+    gap: var(--chat-space-2);
+    align-items: center;
+}
+
+.button {
+    display: flex;
+    align-items: center;
+    gap: var(--chat-space-2);
+    padding: var(--chat-space-2) var(--chat-space-4);
+    border: none;
+    border-radius: var(--chat-radius-md);
+    font-family: var(--chat-font-sans);
+    font-size: var(--chat-text-sm);
+    font-weight: var(--chat-font-weight-medium);
+    cursor: pointer;
+    transition: all var(--chat-transition-base);
+    white-space: nowrap;
+}
+
+.sendButton {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.sendButton:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.sendButton:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.sendButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.cancelButton {
+    background: var(--chat-bg-tertiary);
+    color: var(--chat-text-secondary);
+    border: 1px solid var(--chat-border-default);
+}
+
+.cancelButton:hover {
+    background: var(--chat-accent-error);
+    color: white;
+    border-color: var(--chat-accent-error);
+    transform: translateY(-2px);
+}
+
+/* ========== Helper Text ========== */
+
+.helperText {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--chat-space-2);
+    padding: 0 var(--chat-space-2);
+}
+
+.hintText {
+    font-size: var(--chat-text-xs);
+    color: var(--chat-text-tertiary);
+    font-family: var(--chat-font-sans);
+}
+
+.hintText kbd {
+    display: inline-block;
+    padding: 2px 6px;
+    background: var(--chat-bg-tertiary);
+    border: 1px solid var(--chat-border-subtle);
+    border-radius: var(--chat-radius-sm);
+    font-family: var(--chat-font-mono);
+    font-size: 0.85em;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.statusText {
+    display: flex;
+    align-items: center;
+    gap: var(--chat-space-2);
+    font-size: var(--chat-text-xs);
+    color: var(--chat-accent-purple);
+    font-weight: var(--chat-font-weight-medium);
+}
+
+/* ========== Pulse Animation ========== */
+
+.pulse {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* ========== Responsive ========== */
+
+@media (max-width: 768px) {
+    .inputContainer {
+        padding: var(--chat-space-3) var(--chat-space-4);
+    }
+
+    .button span {
+        display: none;
+    }
+
+    .button {
+        padding: var(--chat-space-2) var(--chat-space-3);
+    }
+
+    .hintText {
+        display: none;
+    }
+}

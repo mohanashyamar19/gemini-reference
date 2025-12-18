@@ -1,0 +1,2 @@
+# Guardrails AI Server Requirements
+guardrails-ai>=0.5.0

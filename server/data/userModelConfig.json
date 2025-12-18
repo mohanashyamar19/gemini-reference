@@ -1,0 +1,26 @@
+{
+    "router": {
+        "provider": "gemini",
+        "model": "gemini-2.0-flash-exp"
+    },
+    "architect": {
+        "provider": "gemini",
+        "model": "gemini-2.5-pro"
+    },
+    "developer": {
+        "provider": "gemini",
+        "model": "gemini-2.5-flash"
+    },
+    "critic": {
+        "provider": "gemini",
+        "model": "gemini-2.5-flash"
+    },
+    "chat": {
+        "provider": "gemini",
+        "model": "gemini-2.0-flash-exp"
+    },
+    "guardrail": {
+        "provider": "gemini",
+        "model": "gemini-2.0-flash-exp"
+    }
+}

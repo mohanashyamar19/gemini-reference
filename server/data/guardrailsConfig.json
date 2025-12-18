@@ -1,0 +1,49 @@
+{
+  "enabled": false,
+  "validators": {
+    "toxic_language": {
+      "installed": false,
+      "enabled": false,
+      "hubUri": "hub://guardrails/toxic_language",
+      "description": "Detects toxic language in text"
+    },
+    "regex_match": {
+      "installed": false,
+      "enabled": false,
+      "hubUri": "hub://guardrails/regex_match",
+      "description": "Validates text matches a regex pattern"
+    },
+    "valid_length": {
+      "installed": false,
+      "enabled": false,
+      "hubUri": "hub://guardrails/valid_length",
+      "description": "Ensures output meets length requirements"
+    },
+    "detect_pii": {
+      "installed": false,
+      "enabled": false,
+      "hubUri": "hub://guardrails/detect_pii",
+      "description": "Detects personally identifiable information"
+    },
+    "profanity_free": {
+      "installed": false,
+      "enabled": false,
+      "hubUri": "hub://guardrails/profanity_free",
+      "description": "Ensures output is profanity-free"
+    }
+  },
+  "guards": {
+    "excel-assistant": {
+      "description": "Validates Excel AI assistant inputs/outputs",
+      "validators": []
+    },
+    "excel-topic": {
+      "description": "Ensures requests are Excel-related",
+      "validators": []
+    },
+    "excel-output": {
+      "description": "Validates generated Office.js code",
+      "validators": []
+    }
+  }
+}

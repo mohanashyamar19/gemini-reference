@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Agent - Settings</title>
+    <link rel="stylesheet" href="css/settings.css">
+</head>
+
+<body>
+    <div class="card">
+        <div class="tabs">
+            <button class="tab active">🎯 Tasks</button>
+            <button class="tab">🛡️ Guardrails</button>
+            <button class="tab">🔧 Environment</button>
+        </div>
+
+        <div class="content-area">
+            <!-- TASKS TAB -->
+            <div id="tasks-tab" class="tab-content active">
+                <h1>🎯 Task Models</h1>
+                <p class="subtitle">Assign different AI models to agent tasks</p>
+
+                <div id="task-list">
+                    <div style="text-align:center; color:rgba(255,255,255,0.5)">Loading tasks...</div>
+                </div>
+
+                <button class="btn" id="save-tasks" style="margin-top:20px">💾 Save All Tasks</button>
+                <div class="status" id="task-status"></div>
+
+                <p class="hint-text">💡 Configure API keys in the Environment tab</p>
+            </div>
+
+            <!-- GUARDRAILS TAB -->
+            <div id="guardrails-tab" class="tab-content">
+                <h1>🛡️ Guardrails</h1>
+                <p class="subtitle">Secure your agent with content validation</p>
+
+                <!-- Global Toggle -->
+                <div class="global-toggle">
+                    <span style="color:white; font-weight:500">Enable Review System</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="global-guardrails-toggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="section-header">Available Validators (Hub)</div>
+                <div id="validators-list">
+                    <div style="text-align:center; color:rgba(255,255,255,0.5)">Loading validators...</div>
+                </div>
+
+                <div class="status" id="gr-status"></div>
+
+                <p class="hint-text">💡 Configure GUARDRAILS_TOKEN in the Environment tab</p>
+            </div>
+
+            <!-- ENVIRONMENT TAB -->
+            <div id="environment-tab" class="tab-content">
+                <h1>🔧 Environment</h1>
+                <p class="subtitle">Manage all .env variables in one place</p>
+
+                <!-- Editable Environment Variables -->
+                <div class="env-editor">
+                    <div id="env-list">
+                        <div style="color:rgba(255,255,255,0.5); font-size:12px">Loading...</div>
+                    </div>
+
+                    <!-- Add New Variable -->
+                    <div class="add-env-row">
+                        <input type="text" id="new-env-key" placeholder="VARIABLE_NAME" class="env-key-input">
+                        <input type="text" id="new-env-value" placeholder="value" class="env-value-input">
+                        <button class="add-btn" id="add-env">+ Add</button>
+                    </div>
+
+                    <div class="btn-row" style="margin-top:16px">
+                        <button class="btn btn-primary" id="save-env">💾 Save All Changes</button>
+                        <button class="refresh-btn" id="refresh-env">🔄 Refresh</button>
+                    </div>
+                </div>
+
+                <!-- Export/Import -->
+                <div class="api-keys-section" style="margin-top:24px">
+                    <div class="section-header" style="margin-top:0">📦 Backup & Restore</div>
+                    <p style="font-size:12px; color:rgba(255,255,255,0.6); margin-bottom:12px">Export or import all
+                        settings as JSON</p>
+                    <div class="btn-row">
+                        <button class="btn-secondary" id="export-settings">📤 Export</button>
+                        <button class="btn-secondary" id="import-settings">📥 Import</button>
+                    </div>
+                    <input type="file" id="import-file" accept=".json" style="display:none">
+                </div>
+
+                <div class="status" id="environment-status"></div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

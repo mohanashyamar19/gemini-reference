@@ -1,0 +1,125 @@
+/**
+ * ThinkingBubble Styles
+ * Glassmorphism design matching existing UI
+ */
+
+.container {
+    margin: 12px 0;
+    border-radius: 12px;
+    background: rgba(147, 112, 219, 0.08);
+    border: 1px solid rgba(147, 112, 219, 0.2);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.container.active {
+    border-color: rgba(147, 112, 219, 0.5);
+    box-shadow: 0 0 20px rgba(147, 112, 219, 0.15);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    cursor: pointer;
+    background: rgba(147, 112, 219, 0.12);
+    user-select: none;
+}
+
+.header:hover {
+    background: rgba(147, 112, 219, 0.18);
+}
+
+.headerLeft {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.icon {
+    font-size: 16px;
+}
+
+.title {
+    font-weight: 600;
+    font-size: 13px;
+    color: #9370db;
+}
+
+.thinkingDots {
+    display: inline-flex;
+    gap: 2px;
+    margin-left: 4px;
+}
+
+.thinkingDots span {
+    animation: bounce 1.4s infinite ease-in-out both;
+    color: #9370db;
+    font-weight: bold;
+}
+
+.thinkingDots span:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.thinkingDots span:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+.thinkingDots span:nth-child(3) {
+    animation-delay: 0s;
+}
+
+@keyframes bounce {
+
+    0%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-5px);
+    }
+}
+
+.toggleIcon {
+    font-size: 10px;
+    color: #9370db;
+    transition: transform 0.2s;
+}
+
+.content {
+    padding: 12px 14px;
+    max-height: 200px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(147, 112, 219, 0.3) transparent;
+}
+
+.content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.content::-webkit-scrollbar-thumb {
+    background: rgba(147, 112, 219, 0.3);
+    border-radius: 3px;
+}
+
+.reasoning {
+    margin: 0;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #c8b6ff;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.placeholder {
+    margin: 0;
+    font-size: 12px;
+    color: rgba(147, 112, 219, 0.6);
+    font-style: italic;
+}

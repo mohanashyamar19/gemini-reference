@@ -1,0 +1,184 @@
+/* Streaming UI Components */
+
+/* ========== Typing Indicator ========== */
+
+.typingIndicator {
+    display: flex;
+    align-items: center;
+    gap: var(--chat-space-3);
+    padding: var(--chat-space-4);
+    margin: var(--chat-space-2) 0;
+    animation: messageSlideIn 0.3s var(--chat-transition-base);
+}
+
+.typingIndicator .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--chat-radius-full);
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.typingContent {
+    display: flex;
+    align-items: center;
+    gap: var(--chat-space-2);
+}
+
+.dots {
+    display: flex;
+    gap: 4px;
+    padding: var(--chat-space-2) var(--chat-space-3);
+    background: var(--chat-bg-tertiary);
+    border-radius: var(--chat-radius-full);
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--chat-accent-primary);
+    animation: typingDot 1.4s infinite ease-in-out;
+}
+
+.dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.status {
+    font-size: var(--chat-text-sm);
+    color: var(--chat-text-secondary);
+    font-weight: var(--chat-font-weight-medium);
+}
+
+/* ========== Tool Badge ========== */
+
+.toolBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--chat-space-2);
+    padding: var(--chat-space-2) var(--chat-space-3);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: var(--chat-radius-full);
+    font-size: var(--chat-text-xs);
+    font-weight: var(--chat-font-weight-medium);
+    box-shadow: var(--chat-shadow-sm);
+    animation: messageFadeIn 0.3s var(--chat-transition-fast);
+}
+
+/* ========== Progress Steps ========== */
+
+.progressSteps {
+    display: flex;
+    align-items: center;
+    padding: var(--chat-space-4);
+    margin: var(--chat-space-2) 0;
+    background: var(--chat-bg-secondary);
+    border-radius: var(--chat-radius-lg);
+    overflow-x: auto;
+}
+
+.step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--chat-space-2);
+    padding: var(--chat-space-2) var(--chat-space-3);
+    min-width: fit-content;
+}
+
+.stepIcon {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--chat-radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--chat-bg-tertiary);
+    border: 2px solid var(--chat-border-default);
+    transition: all var(--chat-transition-base);
+}
+
+.stepNumber {
+    font-size: var(--chat-text-xs);
+    font-weight: var(--chat-font-weight-bold);
+    color: var(--chat-text-secondary);
+}
+
+.step.active .stepIcon {
+    background: var(--chat-accent-primary);
+    border-color: var(--chat-accent-primary);
+    transform: scale(1.1);
+}
+
+.step.active .stepNumber {
+    color: white;
+}
+
+.step.done .stepIcon {
+    background: var(--chat-accent-success);
+    border-color: var(--chat-accent-success);
+    color: white;
+}
+
+.stepLabel {
+    font-size: var(--chat-text-sm);
+    color: var(--chat-text-secondary);
+    font-weight: var(--chat-font-weight-medium);
+    white-space: nowrap;
+}
+
+.step.active .stepLabel {
+    color: var(--chat-accent-primary);
+    font-weight: var(--chat-font-weight-semibold);
+}
+
+.step.done .stepLabel {
+    color: var(--chat-text-tertiary);
+}
+
+.stepConnector {
+    width: 40px;
+    height: 2px;
+    background: var(--chat-border-default);
+    margin: 0 var(--chat-space-2);
+    transition: background var(--chat-transition-base);
+}
+
+.step.done .stepConnector {
+    background: var(--chat-accent-success);
+}
+
+/* ========== Status Bar ========== */
+
+.statusBar {
+    display: flex;
+    align-items: center;
+    gap: var(--chat-space-4);
+    padding: var(--chat-space-3) var(--chat-space-4);
+    flex-wrap: wrap;
+}
+
+/* ========== Responsive ========== */
+
+@media (max-width: 768px) {
+    .progressSteps {
+        padding: var(--chat-space-3);
+    }
+
+    .stepLabel {
+        display: none;
+    }
+
+    .step.active .stepLabel {
+        display: block;
+    }
+}

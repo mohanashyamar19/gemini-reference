@@ -1,0 +1,92 @@
+.badge {
+    background: var(--glass-bg-primary);
+    backdrop-filter: var(--blur-md);
+    -webkit-backdrop-filter: var(--blur-md);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-glass);
+    border-radius: var(--radius-xl);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    margin: var(--space-sm) 0;
+    transition: all var(--transition-fast);
+}
+
+.badge:hover {
+    transform: translateY(-2px);
+}
+
+/* Status-specific styling */
+.badge.thinking {
+    background: linear-gradient(135deg,
+            rgba(230, 126, 34, 0.2),
+            rgba(230, 126, 34, 0.05));
+    border-color: rgba(230, 126, 34, 0.3);
+}
+
+.badge.planning {
+    background: linear-gradient(135deg,
+            rgba(155, 89, 182, 0.2),
+            rgba(155, 89, 182, 0.05));
+    border-color: rgba(155, 89, 182, 0.3);
+}
+
+.badge.coding {
+    background: linear-gradient(135deg,
+            rgba(22, 160, 133, 0.2),
+            rgba(22, 160, 133, 0.05));
+    border-color: rgba(22, 160, 133, 0.3);
+}
+
+.badge.reviewing {
+    background: linear-gradient(135deg,
+            rgba(241, 196, 15, 0.2),
+            rgba(241, 196, 15, 0.05));
+    border-color: rgba(241, 196, 15, 0.3);
+}
+
+.badge.success {
+    background: linear-gradient(135deg,
+            rgba(39, 174, 96, 0.2),
+            rgba(39, 174, 96, 0.05));
+    border-color: rgba(39, 174, 96, 0.3);
+}
+
+.badge.warning {
+    background: linear-gradient(135deg,
+            rgba(231, 76, 60, 0.2),
+            rgba(231, 76, 60, 0.05));
+    border-color: rgba(231, 76, 60, 0.3);
+}
+
+.iconWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.activeIcon {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+.statusText {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: rgba(0, 0, 0, 0.8);
+}
